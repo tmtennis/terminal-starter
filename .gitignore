@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.vercel/
+*.pyc
+__pycache__/
+.env.local
+.env*.local
+venv/
+/.clerk/

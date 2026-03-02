@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --panel: #ffffff;
+  --panel-alt: #f5f6f7;
+  --panel-hover: #eceef0;
+  --stroke: #dfe1e5;
+  --stroke-light: #f0f1f3;
+  --ink: #111827;
+  --ink-secondary: #4b5563;
+  --ink-muted: #9ca3af;
+  --ink-faint: #d1d5db;
+  --accent-green: #00BB3B;
+  --accent-red: #dc2626;
+  --accent-amber: #d97706;
+  --accent-green-dim: #e6f9ec;
+  --accent-red-dim: #fef2f2;
+  --accent-amber-dim: #fffbeb;
+  --accent-blue: #2563eb;
+  --accent-blue-dim: rgba(37, 99, 235, 0.08);
+  --gauge-track: #e5e7eb;
+  --bar-inactive: #e5e7eb;
+}
+
+.dark {
+  --panel: #0f1118;
+  --panel-alt: #161923;
+  --panel-hover: #1e2230;
+  --stroke: #2a2e3d;
+  --stroke-light: #1e2230;
+  --ink: #e8eaf0;
+  --ink-secondary: #a0a6b8;
+  --ink-muted: #6b7280;
+  --ink-faint: #3b4050;
+  --accent-green: #34d058;
+  --accent-red: #f85149;
+  --accent-amber: #e3b341;
+  --accent-green-dim: rgba(52, 208, 88, 0.10);
+  --accent-red-dim: rgba(248, 81, 73, 0.08);
+  --accent-amber-dim: rgba(227, 179, 65, 0.08);
+  --accent-blue: #60a5fa;
+  --accent-blue-dim: rgba(96, 165, 250, 0.10);
+  --gauge-track: #2a2e3d;
+  --bar-inactive: #2a2e3d;
+}
+
+@theme inline {
+  --color-panel: var(--panel);
+  --color-panel-alt: var(--panel-alt);
+  --color-panel-hover: var(--panel-hover);
+  --color-stroke: var(--stroke);
+  --color-stroke-light: var(--stroke-light);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-green: var(--accent-green);
+  --color-red: var(--accent-red);
+  --color-amber: var(--accent-amber);
+  --color-green-dim: var(--accent-green-dim);
+  --color-red-dim: var(--accent-red-dim);
+  --color-amber-dim: var(--accent-amber-dim);
+  --color-blue: var(--accent-blue);
+  --color-blue-dim: var(--accent-blue-dim);
+  --color-gauge-track: var(--gauge-track);
+  --color-bar-inactive: var(--bar-inactive);
+  --color-background: var(--panel);
+  --color-foreground: var(--ink);
+  --color-card: var(--panel-alt);
+  --color-card-hover: var(--panel-hover);
+  --color-border: var(--stroke);
+  --color-border-light: var(--stroke-light);
+  --color-muted: var(--ink-secondary);
+  --color-muted-foreground: var(--ink-muted);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-size-2xs: 0.625rem;
+  --font-size-2xs--line-height: 0.875rem;
+}
+
+body {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--panel-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-faint);
+  border-radius: 3px;
+}
+
+/* Skeleton loading animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--panel-hover) 25%, var(--stroke) 50%, var(--panel-hover) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
