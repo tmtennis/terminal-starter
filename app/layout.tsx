@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Toaster } from "sonner";
@@ -33,44 +32,37 @@ const themeScript = `
 })();
 `;
 
+// To add Clerk auth back, wrap children with <ClerkProvider> and
+// re-add middleware.ts. See CLAUDE.md for details.
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider
-      appearance={{
-        variables: {
-          colorBackground: "#ffffff",
-          colorPrimary: "#00BB3B",
-          colorText: "#111827",
-        },
-      }}
-    >
-      <html lang="en" suppressHydrationWarning>
-        <head>
-          <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        </head>
-        <body
-          className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-panel text-ink min-h-screen`}
-        >
-          <Header />
-          <main className="max-w-[1600px] mx-auto px-3 py-2">{children}</main>
-          <Toaster
-            theme="dark"
-            position="bottom-right"
-            toastOptions={{
-              style: {
-                background: "var(--panel-alt)",
-                border: "1px solid var(--stroke)",
-                color: "var(--ink)",
-                fontFamily: "var(--font-inter)",
-              },
-            }}
-          />
-        </body>
-      </html>
-    </ClerkProvider>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-panel text-ink min-h-screen`}
+      >
+        <Header />
+        <main className="max-w-[1600px] mx-auto px-3 py-2">{children}</main>
+        <Toaster
+          theme="dark"
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: "var(--panel-alt)",
+              border: "1px solid var(--stroke)",
+              color: "var(--ink)",
+              fontFamily: "var(--font-inter)",
+            },
+          }}
+        />
+      </body>
+    </html>
   );
 }

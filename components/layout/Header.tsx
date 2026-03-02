@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { UserButton, SignedIn, SignedOut, SignInButton } from "@clerk/nextjs";
 import { Sun, Moon, Settings } from "lucide-react";
 
 function ESTClock() {
@@ -81,22 +80,6 @@ export function Header() {
             <span className="text-sm hidden sm:inline">Settings</span>
           </Link>
           <ThemeToggle />
-          <SignedIn>
-            <UserButton
-              appearance={{
-                elements: {
-                  avatarBox: "w-8 h-8",
-                },
-              }}
-            />
-          </SignedIn>
-          <SignedOut>
-            <SignInButton mode="modal">
-              <button className="px-4 py-1.5 text-sm bg-green-dim text-green rounded hover:opacity-80 transition-opacity">
-                Sign In
-              </button>
-            </SignInButton>
-          </SignedOut>
         </div>
       </div>
     </header>
